@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Multi-Step Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-box {
+      background: white;
+      padding: 25px;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 8px 15px;
+      margin: 10px 5px;
+      cursor: pointer;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-box">
+  <h2>Student Registration</h2>
+
+  <!-- STEP 1 -->
+  <div class="step active" id="step1">
+    <label>Student Name:</label>
+    <input type="text" id="name">
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="step2">
+    <h3>Summary</h3>
+    <p><b>Name:</b> <span id="showName"></span></p>
+    <p><b>Email:</b> <span id="showEmail"></span></p>
+
+    <button onclick="backStep()">Back</button>
+    <button onclick="submitForm()">Submit</button>
+  </div>
+
+</div>
+
+<script>
+  function nextStep() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+
+    if (name === "" || email === "") {
+      alert("Please fill all fields");
+      return;
+    }
+
+    document.getElementById("showName").innerText = name;
+    document.getElementById("showEmail").innerText = email;
+
+    document.getElementById("step1").classList.remove("active");
+    document.getElementById("step2").classList.add("active");
+  }
+
+  function backStep() {
+    document.getElementById("step2").classList.remove("active");
+    document.getElementById("step1").classList.add("active");
+  }
+
+  function submitForm() {
+    alert("Form Submitted Successfully!");
+  }
+</script>
+
+</body>
+</html>
